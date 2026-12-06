@@ -2,13 +2,13 @@
 
 ## Project shape
 
-This repository contains the Lankeshwara UCI chess engine in `Lankeshwara/`. The engine is derived from Patricia; preserve the upstream license and attribution in `LICENSE` when changing or redistributing inherited code. The engine is mostly a single C++ translation unit (`engine/src/patricia.cpp`) assembled from headers. Syzygy probing is the C source `engine/src/fathom/src/tbprobe.c`.
+The repository root contains the project documentation and build script. The Lankeshwara UCI chess engine and its build files are in `engine/`. The engine is derived from Patricia; preserve the upstream license and attribution in `LICENSE` when changing or redistributing inherited code. The engine is mostly a single C++ translation unit (`engine/src/patricia.cpp`) assembled from headers. Syzygy probing is the C source `engine/src/fathom/src/tbprobe.c`.
 
-Read `Lankeshwara/README.md` for the user-facing overview and `Lankeshwara/LANKESHWARA.md` for build details and the current list of Lankeshwara-specific changes. Keep those documents aligned when public behavior, options, supported builds, or documented commands change.
+Read `README.md` for the user-facing overview and `LANKESHWARA.md` for build details and the current list of Lankeshwara-specific changes. Keep those documents aligned when public behavior, options, supported builds, or documented commands change.
 
 ## Where to make changes
 
-- UCI commands, options, and input parsing: `Lankeshwara/engine/src/uci.h`.
+- UCI commands, options, and input parsing: `engine/src/uci.h`.
 - Board representation, FEN setup, move application, legality, and UCI move formatting: `position.h` and `defs.h`.
 - Legal and pseudo-legal move generation: `movegen.h` and `bitboard.h`.
 - Search, evaluation terms, draw handling, and search heuristics: `search.h`.
@@ -34,10 +34,10 @@ Headers define functions and globals directly and are included into one translat
 
 ## Build and verification
 
-Run commands from `Lankeshwara/engine/` unless a command explicitly says otherwise. The Makefile expects network files under `nets/` relative to that working directory.
+Run build commands from `engine/` unless a command explicitly says otherwise. The Makefile expects network files under `nets/` relative to that working directory.
 
 - Build: `make` (default AVX2/BMI2), or choose `ARCH=native`, `ARCH=avx512`, or `ARCH=popcnt` for the target CPU.
-- Windows helper: run `Lankeshwara/build_windows.bat` from Windows; it uses MSYS2/MinGW and builds the AVX2 target by default. Pass `popcnt` for older CPUs without AVX2/BMI2.
+- Windows helper: run `build_windows.bat` from Windows; it uses MSYS2/MinGW and builds the AVX2 target by default. Pass `popcnt` for older CPUs without AVX2/BMI2.
 - Perft smoke check: `./Lankeshwara perft 4` (Windows: `Lankeshwara.exe perft 4`). The standard initial-position depth-4 total should be 197281; the current command prints per-root-move counts, so sum them or use an available UCI `perft 4` command and inspect its total.
 - UCI smoke check: run the executable and send `uci`, `isready`, `position startpos`, `go depth 5`, then `quit`; confirm `uciok`, `readyok`, and a final `bestmove`.
 - Search benchmark: `./Lankeshwara bench` runs the built-in fixed-position benchmark. Compare node counts/NPS only with the same build flags, machine, and settings.
